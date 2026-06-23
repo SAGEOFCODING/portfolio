@@ -1,0 +1,258 @@
+:root {
+    --bg-color: #050505;
+    --text-color: #33ff00;
+    --text-dim: #1a8000;
+    --border-color: #33ff00;
+    --cursor-color: #33ff00;
+    --glow: 0 0 5px rgba(51, 255, 0, 0.4), 0 0 10px rgba(51, 255, 0, 0.2);
+    --font-main: 'VT323', monospace;
+    --font-code: 'Fira Code', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    font-size: 1.4rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* CRT Scanline Effect */
+.crt::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 2;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+.crt::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.4) 100%);
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Terminal Window */
+.terminal-window {
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    text-shadow: var(--glow);
+}
+
+.prompt {
+    color: #ff3366;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255, 51, 102, 0.5);
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1.2rem;
+    background-color: var(--cursor-color);
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+}
+
+.cursor.hidden {
+    display: none;
+}
+
+.active-cursor {
+    background-color: transparent;
+    border-bottom: 3px solid var(--cursor-color);
+    height: auto;
+    width: 12px;
+    animation: blink-underscore 1s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@keyframes blink-underscore {
+    0%, 100% { border-color: var(--cursor-color); }
+    50% { border-color: transparent; }
+}
+
+/* ASCII Art */
+.ascii-art {
+    font-family: var(--font-code);
+    font-size: 1rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+    overflow-x: auto;
+    white-space: pre;
+    font-weight: 600;
+}
+
+/* Navigation Links */
+.nav-links {
+    list-style-type: none;
+    margin-top: 10px;
+    padding-left: 1rem;
+}
+
+.nav-links li {
+    margin-bottom: 5px;
+}
+
+.nav-links li::before {
+    content: "drwxr-xr-x ";
+    color: var(--text-dim);
+    margin-right: 15px;
+}
+
+.nav-links a {
+    color: #00bfff;
+    text-decoration: none;
+    transition: all 0.2s;
+    text-shadow: 0 0 5px rgba(0, 191, 255, 0.5);
+}
+
+.nav-links a:hover, .nav-links a:focus {
+    color: var(--text-color);
+    background-color: rgba(51, 255, 0, 0.2);
+    text-shadow: var(--glow);
+    outline: none;
+}
+
+/* Content Blocks */
+.content-block {
+    margin-top: 2rem;
+}
+
+.box {
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    margin-top: 10px;
+    background: rgba(0, 20, 0, 0.3);
+    box-shadow: inset 0 0 10px rgba(51, 255, 0, 0.1);
+}
+
+.box h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Projects Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 10px;
+}
+
+.project-card {
+    border: 1px dashed var(--border-color);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s;
+    background: rgba(0, 10, 0, 0.4);
+}
+
+.project-card:hover {
+    border-style: solid;
+    box-shadow: var(--glow);
+    transform: translateY(-2px);
+    background: rgba(0, 20, 0, 0.6);
+}
+
+.project-card h3 {
+    color: #ffff00;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 5px rgba(255, 255, 0, 0.5);
+}
+
+.project-card .desc {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    flex-grow: 1;
+}
+
+.project-card .tech {
+    color: #00bfff;
+    font-size: 1.1rem;
+}
+
+/* JSON Block */
+.json-block {
+    font-family: var(--font-code);
+    white-space: pre-wrap;
+    font-size: 1.1rem;
+    color: #e6e6e6;
+}
+
+.json-link {
+    color: #ff9900;
+    text-decoration: none;
+}
+
+.json-link:hover {
+    text-decoration: underline;
+    color: var(--text-color);
+}
+
+.hidden-section {
+    display: none;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-left: 1px solid var(--text-dim);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text-dim);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-color);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .ascii-art {
+        font-size: 0.6rem;
+    }
+    .terminal-window {
+        padding: 1rem;
+    }
+}

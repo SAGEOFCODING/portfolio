@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pranav Jain (@SAGEOFCODING) - Retro Terminal Portfolio">
+    <title>guest@sageofcoding: ~$</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="crt"></div>
+    <div class="terminal-window">
+        <header class="terminal-header">
+            <span class="prompt">guest@sageofcoding:~$</span> <span class="typing-text" data-text="./init_portfolio.sh"></span><span class="cursor">_</span>
+        </header>
+        
+        <main class="terminal-content">
+            <section id="banner" class="hidden-section">
+<pre class="ascii-art">
+   _____                       __  ______          ___          
+  / ___/____ _____ ____  ____/ / / ____/___  ____/ (_)___  ____ _
+  \__ \/ __ `/ __ `/ _ \/ __  / / /   / __ \/ __  / / __ \/ __ `/
+ ___/ / /_/ / /_/ /  __/ /_/ / / /___/ /_/ / /_/ / / / / / /_/ / 
+/____/\__,_/\__, /\___/\__,_/  \____/\____/\__,_/_/_/ /_/\__, /  
+           /____/                                       /____/   
+</pre>
+                <p>Welcome to my interactive terminal portfolio. Initializing system...</p>
+                <p>Type commands or click the links below to navigate.</p>
+                <br>
+            </section>
+
+            <nav id="navigation" class="hidden-section">
+                <p><span class="prompt">guest@sageofcoding:~$</span> ls -l</p>
+                <ul class="nav-links">
+                    <li><a href="#whoami" data-cmd="cat whoami.txt">whoami.txt</a></li>
+                    <li><a href="#projects" data-cmd="ls ./projects">projects/</a></li>
+                    <li><a href="#contact" data-cmd="cat contact.json">contact.json</a></li>
+                </ul>
+                <br>
+            </nav>
+
+            <section id="whoami" class="content-block hidden-section">
+                <p><span class="prompt">guest@sageofcoding:~$</span> cat whoami.txt</p>
+                <div class="box">
+                    <h1>Pranav Jain</h1>
+                    <p>> Full Stack Developer & Open Source Enthusiast</p>
+                    <p>> Currently building highly scalable web apps and pushing the limits of JavaScript, Next.js, and Python.</p>
+                    <p>> Passionate about crafting beautiful, high-performance user experiences.</p>
+                </div>
+                <br>
+            </section>
+
+            <section id="projects" class="content-block hidden-section">
+                <p><span class="prompt">guest@sageofcoding:~$</span> ls -la ./projects</p>
+                <div id="projects-container" class="projects-grid">
+                    <!-- Projects injected via JS -->
+                </div>
+                <br>
+            </section>
+
+            <section id="contact" class="content-block hidden-section">
+                <p><span class="prompt">guest@sageofcoding:~$</span> cat contact.json</p>
+                <div class="box json-block">
+{
+  "email": "<a href='mailto:SAGEOFCODING@users.noreply.github.com' class='json-link'>SAGEOFCODING@users.noreply.github.com</a>",
+  "github": "<a href='https://github.com/SAGEOFCODING' target='_blank' class='json-link'>https://github.com/SAGEOFCODING</a>",
+  "status": "Available for new opportunities",
+  "location": "Earth"
+}
+                </div>
+                <br>
+            </section>
+            
+            <div id="active-prompt" class="hidden-section">
+                <p><span class="prompt">guest@sageofcoding:~$</span> <span id="interactive-text"></span><span class="cursor active-cursor">_</span></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
